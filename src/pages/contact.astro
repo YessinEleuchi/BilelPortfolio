@@ -1,15 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Link from "../components/ui/link.astro";
-import Icon from "../components/ui/Icon/Icon.astro";
 import ContactCTA from "../components/ContactCTA.astro";
 import Hero from "../components/Hero.astro";
-import Skills from "../components/Skills.astro";
 ---
 
 <BaseLayout
-  title="Contact | Stefan Gogov"
-  description="Contact page of Stefan Gogov's personal portfolio."
+  title="Contact | Bilel Mezghani"
+  description="Contact page of Bilel Mezghani's personal portfolio."
 >
   <div class="stack gap-20">
     <header class="wrapper hero">
@@ -19,14 +16,6 @@ import Skills from "../components/Skills.astro";
           title="Contact me"
           tagline="Want to work together? I'd love to hear from you."
         />
-        <Link
-          class="link"
-          href="https://app.enhancv.com/share/5e64dcd1/?utm_medium=growth&utm_campaign=share-resume&utm_source=dynamic"
-          style="rounded"
-          external
-        >
-          <Icon icon="readCV" size="1.33em" /> Download CV
-        </Link>
       </div>
       <img
         alt="illustration of a men coding web projects"
@@ -35,7 +24,6 @@ import Skills from "../components/Skills.astro";
     </header>
 
     <main class="wrapper stack gap-10">
-      <Skills />
       <ContactCTA />
     </main>
   </div>

@@ -6,7 +6,7 @@ import ThemeToggle from "./ThemeToggle.astro";
 const textLinks: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
-  { label: "Projects", href: "/projects/" },
+  { label: "Experience", href: "/experience/" },
   { label: "Contact", href: "/contact/" },
 ];
 
@@ -14,18 +14,8 @@ const textLinks: { label: string; href: string }[] = [
 const iconLinks: { label: string; href: string; icon: IconProps["icon"] }[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/stefan-gogov/",
+    href: "https://www.linkedin.com/in/bilel-mezghani-b259b0243/",
     icon: "linkedin",
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/stekatag",
-    icon: "github-logo",
-  },
-  {
-    label: "Coding Blog",
-    href: "https://codingly.netlify.app/",
-    icon: "codeblock",
   },
 ];
 ---
@@ -39,7 +29,7 @@ const iconLinks: { label: string; href: string; icon: IconProps["icon"] }[] = [
         size="1.6em"
         gradient
       />
-      Stefan Gogov
+      Bilel Mezghani
     </a>
     <menu-button>
       <template>
@@ -111,7 +101,7 @@ const iconLinks: { label: string; href: string; icon: IconProps["icon"] }[] = [
         menu.hidden = !expand;
       };
 
-      // Toggle menu visibility when the menu button is clicked.
+      // Toggle menu visibility when the menu button is clicked.0
       btn.addEventListener("click", () => setExpanded(menu.hidden));
 
       // Hide menu button for large screens.

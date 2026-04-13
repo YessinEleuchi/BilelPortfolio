@@ -5,10 +5,14 @@ import Link from "../components/ui/link.astro";
 import Icon from "../components/ui/Icon/Icon.astro";
 ---
 
-<BaseLayout title="About | Stefan Gogov" description="About Stefan Gogov">
+<BaseLayout title="About | Bilel Mezghani" description="About Bilel Mezghani">
   <div class="stack gap-20">
     <header class="wrapper hero">
-      <Hero align="center" title="About мe" tagline="A Glimpse into My Life" />
+      <Hero
+        align="center"
+        title="About Me"
+        tagline="A glimpse into my academic journey and research interests"
+      />
       <img
         alt="illustration of profile page"
         src="/assets/illustrations/about.svg"
@@ -20,53 +24,81 @@ import Icon from "../components/ui/Icon/Icon.astro";
         <h2 class="section-title">Background</h2>
         <div class="content">
           <p>
-            Hi there, 👋 I'm Stefan Gogov, a computer science student from
-            Bulgaria. I'm really passionate about programming, and I love
-            learning new things all the time. Solving challenging problems and
-            creating cool software solutions really excites me!
+            Hi, 👋 I'm Bilel Mezghani, a PhD student in Intelligent Systems
+            Engineering at the National Engineering School of Sfax (ENIS),
+            within the Laboratory of Electronics and Information Technology (LETI).
           </p>
           <p>
-            Besides programming, I'm also super enthusiastic about open-source
-            projects. I enjoy contributing to them because it allows me to give
-            back to the community, work with like-minded folks, and improve my
-            skills. Outside of the tech world, I have a hobby in photography. I
-            love capturing the beauty of the world through my lens and
-            preserving those special moments.
+            My work focuses on intelligent transport systems, artificial
+            intelligence, IoT, autonomous systems, and future networked
+            environments. I am particularly interested in designing intelligent
+            solutions that combine machine learning, edge intelligence, and
+            real-time decision-making.
           </p>
           <p>
-            I'm truly thrilled to be on this journey of exploration and growth.
-            I'm always seeking new opportunities to expand my abilities and make
-            a positive impact through technology. Thanks for getting to know a
-            bit about me! 😊
+            I previously completed a Master's degree in Intelligent Systems
+            Engineering, where my research focused on robotics, reinforcement
+            learning, computer vision, and autonomous navigation. Through this
+            work, I explored how intelligent systems can perceive dynamic
+            environments, learn from interaction, and make adaptive decisions in
+            real time.
           </p>
         </div>
       </section>
+
+      <section>
+        <h2 class="section-title">Research Interests</h2>
+        <div class="content">
+          <p>
+            My research interests include artificial intelligence, machine
+            learning, reinforcement learning, computer vision, robotics,
+            intelligent transport systems, IoT, and autonomous vehicles.
+          </p>
+          <p>
+            I am also interested in building applied intelligent systems that
+            can improve efficiency, safety, and adaptability in real-world
+            environments.
+          </p>
+        </div>
+      </section>
+
       <section>
         <h2 class="section-title">Education</h2>
         <div class="content">
           <p>
-            🎓 Plovdiv University "Paisii Hilendarski" (2022 - Present) in
-            Software technologies and design
+            🎓 PhD in Intelligent Systems Engineering – National Engineering
+            School of Sfax (ENIS)
           </p>
           <p>
-            🎓 St. St Cyril and Metodiy High School Asenovgrad (2017 - 2022)
+            🎓 Master's degree in Intelligent Systems Engineering – National
+            School of Electronics and Telecommunications of Sfax
+          </p>
+          <p>
+            🎓 Bachelor's degree in Electronics, Electrical Engineering, and
+            Industrial Automation – Faculty of Sciences of Sfax
           </p>
         </div>
       </section>
+
       <section>
         <h2 class="section-title">Skills</h2>
         <div class="content">
-          <p>JavaScript, TypeScript, React, NodeJS, GraphQL, SQL, C#</p>
+          <p>
+            Artificial Intelligence, Machine Learning, Reinforcement Learning,
+            Robotics, Computer Vision, Embedded Systems, IoT, Research, Leadership, and Team Collaboration
+
+          </p>
         </div>
       </section>
+
       <section>
         <Link
           class="link"
-          href="/projects"
+          href="/experience"
           style="rounded"
-          title="See My Projects"
+          title="See My Experience"
         >
-          <Icon icon="code" size="1.33em" /> See My Projects
+          <Icon icon="code" size="1.33em" /> See My Experience
         </Link>
       </section>
     </main>

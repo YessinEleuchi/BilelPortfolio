@@ -48,95 +48,94 @@ declare global {
     </div>
 
     <script>
-      // Add “loaded” class once the document has completely loaded.
+      // Add "loaded" class once the document has completely loaded.
       addEventListener("load", () =>
         document.documentElement.classList.add("loaded")
       );
     </script>
 
     <style>
+      /* ─── Infrastructure / Network / AV backgrounds ─── */
       :root {
-        --_placeholder-bg: linear-gradient(transparent, transparent);
-        --bg-image-main: url("/assets/backgrounds/bg-main-light-800w.jpg");
-        --bg-image-main-curves: url("/assets/backgrounds/bg-main-light.svg");
-        --bg-image-subtle-1: var(--_placeholder-bg);
-        --bg-image-subtle-2: var(--_placeholder-bg);
-        --bg-image-footer: var(--_placeholder-bg);
-        --bg-svg-blend-mode: overlay;
-        --bg-blend-mode: darken;
-        --bg-image-aspect-ratio: 2.25;
-        --bg-scale: 1.68;
-        --bg-aspect-ratio: calc(var(--bg-image-aspect-ratio) / var(--bg-scale));
-        --bg-gradient-size: calc(var(--bg-scale) * 100%);
+        --bg-grid-color-light: rgba(8, 145, 178, 0.07);
+        --bg-dot-color-light: rgba(8, 145, 178, 0.12);
+        --bg-glow-light: radial-gradient(
+          ellipse 80% 50% at 50% -10%,
+          rgba(103, 232, 249, 0.18),
+          transparent
+        );
+        --bg-footer-glow-light: radial-gradient(
+          ellipse 60% 40% at 50% 110%,
+          rgba(249, 115, 22, 0.10),
+          transparent
+        );
       }
 
       :root.theme-dark {
-        --bg-image-main: url("/assets/backgrounds/bg-main-dark-800w.jpg");
-        --bg-image-main-curves: url("/assets/backgrounds/bg-main-dark.svg");
-        --bg-svg-blend-mode: darken;
-        --bg-blend-mode: lighten;
-      }
-
-      /* These backgrounds are displayed below the fold, so we lazy load them
-			   once the `.loaded` class has been set.  */
-      :root.loaded {
-        --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-light-800w.jpg");
-        --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-light-800w.jpg");
-        --bg-image-footer: url("/assets/backgrounds/bg-footer-light-800w.jpg");
-      }
-      :root.loaded.theme-dark {
-        --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-dark-800w.jpg");
-        --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-dark-800w.jpg");
-        --bg-image-footer: url("/assets/backgrounds/bg-footer-dark-800w.jpg");
-      }
-
-      @media (min-width: 50em) {
-        :root {
-          --bg-scale: 1;
-          --bg-image-main: url("/assets/backgrounds/bg-main-light-1440w.jpg");
-        }
-        :root.theme-dark {
-          --bg-image-main: url("/assets/backgrounds/bg-main-dark-1440w.jpg");
-        }
-
-        :root.loaded {
-          --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-light-1440w.jpg");
-          --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-light-1440w.jpg");
-          --bg-image-footer: url("/assets/backgrounds/bg-footer-light-1440w.jpg");
-        }
-        :root.loaded.theme-dark {
-          --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-dark-1440w.jpg");
-          --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-dark-1440w.jpg");
-          --bg-image-footer: url("/assets/backgrounds/bg-footer-dark-1440w.jpg");
-        }
+        --bg-grid-color-light: rgba(34, 211, 238, 0.055);
+        --bg-dot-color-light: rgba(34, 211, 238, 0.10);
+        --bg-glow-light: radial-gradient(
+          ellipse 80% 50% at 50% -10%,
+          rgba(8, 145, 178, 0.30),
+          transparent
+        );
+        --bg-footer-glow-light: radial-gradient(
+          ellipse 60% 40% at 50% 110%,
+          rgba(249, 115, 22, 0.12),
+          transparent
+        );
       }
 
       .backgrounds {
         min-height: 100%;
         isolation: isolate;
-        background:
-					/*noise*/
-          url("/assets/backgrounds/noise.png") top center/220px repeat,
-          /*footer*/ var(--bg-image-footer) bottom
-            center/var(--bg-gradient-size) no-repeat,
-          /*header1*/ var(--bg-image-main-curves) top
-            center/var(--bg-gradient-size) no-repeat,
-          /*header2*/ var(--bg-image-main) top center/var(--bg-gradient-size)
-            no-repeat,
-          /*base*/ var(--gray-999);
-        background-blend-mode: /*noise*/
-          overlay,
-          /*footer*/ var(--bg-blend-mode),
-          /*header1*/ var(--bg-svg-blend-mode),
-          /*header2*/ normal,
-          /*base*/ normal;
+        position: relative;
+        background-color: var(--gray-999);
+
+        /* Tech grid pattern */
+        background-image:
+          /* Top hero glow */
+          var(--bg-glow-light),
+          /* Footer warm glow */
+          var(--bg-footer-glow-light),
+          /* Horizontal lines */
+          repeating-linear-gradient(
+            0deg,
+            var(--bg-grid-color-light) 0px,
+            var(--bg-grid-color-light) 1px,
+            transparent 1px,
+            transparent 60px
+          ),
+          /* Vertical lines */
+          repeating-linear-gradient(
+            90deg,
+            var(--bg-grid-color-light) 0px,
+            var(--bg-grid-color-light) 1px,
+            transparent 1px,
+            transparent 60px
+          );
       }
+
+      /* Subtle scan-line animation on dark mode */
+      :root.theme-dark .backgrounds::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+        z-index: 0;
+      }
+
       @media (forced-colors: active) {
-        /* Deactivate custom backgrounds for high contrast users. */
         .backgrounds {
           background: none;
-          background-blend-mode: none;
-          --bg-gradient-size: none;
+          background-image: none;
         }
       }
     </style>
